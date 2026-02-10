@@ -106,6 +106,12 @@ $ curl -XPOST -H 'Content-Type: application/json' http://localhost:8000/students
 {"userid":"frankp","email":"frankp@localhost"}
 ```
 
+Update a student:
+
+```bash
+$ curl -s -H "Content-Type: application/json" -XPUT http://localhost:8000/students/ruanb -d '{"userid":"ruanb", "email":"ruan.bekker@localhost"}'
+```
+
 Delete a student:
 
 ```bash
