@@ -36,19 +36,32 @@ def seed():
     database.append({'userid': 'deant', 'email': 'deant@localhost'})
     return {'msg': 'seeded 3 users'}
 
+# List all students
 @app.get('/students')
 def get_students():
     return database
 
+# Retrieve a single student
 @app.get('/students/{student_userid}')
 def get_student(student_userid: str):
     return [student for student in database if student['userid'] == student_userid]
 
+# Register a new student
 @app.post('/students')
 def register_student(student: Student):
     database.append(student.dict())
     return database[-1]
 
+# Update student details
+@app.put('/students/{student_userid}')
+def update_student(student_userid: str, updated_student: Student):
+    for index, student in enumerate(database):
+        if student['userid'] == student_userid:
+            database[index] = updated_student.dict()
+            return database[index]    
+    return {'error': 'student not found'}
+
+# Deletes a student
 @app.delete('/students/{student_userid}')
 def delete_student(student_userid: str):
     global database
